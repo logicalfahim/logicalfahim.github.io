@@ -21,14 +21,15 @@
 
             /* Neo Minimal LIGHT Theme */
             --bg-color-light: #FFFFFF;
-            --surface-color-light: #F8F8F8; /* Soft Gray */
+            --surface-color-light: #F8F8F8; /* Soft Gray for section background */
+            --card-color-light: #FFFFFF; /* White for experience card background */
             --text-color-primary-light: #111111;
             --text-color-secondary-light: #555555;
             --border-color-light: #E6E6E6;
 
             /* Neo Minimal DARK Theme (Softened) */
-            --bg-color-dark: #121212; /* Very dark gray, not pure black */
-            --surface-color-dark: #1F1F1F;
+            --bg-color-dark: #121212; /* Very dark gray, for section background */
+            --surface-color-dark: #1F1F1F; /* Lighter dark gray for card background */
             --text-color-primary-dark: #F8F8F8;
             --text-color-secondary-dark: #A0A0A0;
             --border-color-dark: #333333;
@@ -43,6 +44,7 @@
             color: var(--text-color-primary-light);
         }
         .light .bg-surface { background-color: var(--surface-color-light); }
+        .light .bg-card { background-color: var(--card-color-light); } /* New card class */
         .light .text-primary { color: var(--text-color-primary-light); }
         .light .text-secondary { color: var(--text-color-secondary-light); }
         .light .card-border { border-color: var(--border-color-light); }
@@ -55,6 +57,7 @@
             color: var(--text-color-primary-dark);
         }
         .dark .bg-surface { background-color: var(--surface-color-dark); }
+        .dark .bg-card { background-color: var(--surface-color-dark); } /* Use surface color for cards in dark mode */
         .dark .text-primary { color: var(--text-color-primary-dark); }
         .dark .text-secondary { color: var(--text-color-secondary-dark); }
         .dark .card-border { border-color: var(--border-color-dark); }
@@ -191,6 +194,77 @@
 
         .social-link:hover {
             color: var(--accent-color);
+        }
+        
+        /* Timeline Specific Styling (Minimal Neo Look) */
+        .timeline-item-container {
+            position: relative;
+            padding-left: 40px; /* Space for marker on mobile/default */
+            margin-bottom: 2.5rem;
+        }
+        .timeline-content-marker {
+            position: absolute;
+            left: 0;
+            top: 0.25rem;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--accent-color);
+            z-index: 10;
+        }
+        
+        /* Timeline Line (for desktop only, minimal look) */
+        @media (min-width: 768px) {
+            .timeline-container {
+                position: relative;
+            }
+            .timeline-container::before {
+                /* Thin vertical line */
+                content: '';
+                position: absolute;
+                left: 50%;
+                top: 0;
+                bottom: 0;
+                width: 1px;
+                background-color: var(--border-color-light);
+                transform: translateX(-50%);
+                z-index: 0;
+            }
+            .dark .timeline-container::before {
+                background-color: var(--border-color-dark);
+            }
+            
+            .timeline-item-container {
+                padding-left: 0; /* Remove left padding on desktop */
+                margin-left: -50%; /* Center the content manually */
+            }
+
+            .timeline-content-card {
+                width: 45%; /* Use 45% width for content */
+                position: relative;
+            }
+            
+            /* Alternating sides */
+            .timeline-item-container:nth-child(odd) {
+                justify-content: flex-end;
+                margin-left: 0;
+            }
+            .timeline-item-container:nth-child(odd) .timeline-content-card {
+                order: 1;
+            }
+            .timeline-item-container:nth-child(even) .timeline-content-card {
+                order: 3;
+            }
+            
+            /* Center Marker positioning */
+            .timeline-item-container .timeline-content-marker {
+                left: 50%;
+                top: 1rem; /* Adjust top padding for vertical alignment */
+                transform: translateX(-50%);
+            }
         }
     </style>
     
@@ -417,58 +491,96 @@
             </div>
         </section>
 
-        <!-- 4) #experience Section (Vertical Timeline) -->
+        <!-- 4) #experience Section (ULTRA MINIMAL CARD LAYOUT - THEME-AWARE) -->
         <section id="experience" class="scroll-offset py-32 md:py-48 bg-surface transition-colors duration-500 border-t border-b border-border-color">
-            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto px-6 lg:px-8">
                 <header class="text-center mb-24 animate-fade-in" data-delay="0">
                     <h3 class="text-lg font-heading font-semibold accent-text mb-3 uppercase tracking-widest">My Journey</h3>
                     <h2 class="text-4xl md:text-5xl font-heading font-bold text-primary">Professional Experience</h2>
                 </header>
 
-                <div class="relative max-w-4xl mx-auto">
-                    <!-- Vertical Line (Minimalist) -->
-                    <div class="absolute left-4 top-0 bottom-0 w-px card-border md:left-1/2 md:-translate-x-1/2"></div>
+                <div class="space-y-12">
                     
-                    <!-- Experience Item 1 -->
-                    <div class="mb-16 flex flex-col md:flex-row justify-between md:odd:flex-row-reverse relative animate-fade-in" data-delay="100">
-                        <!-- Timeline Point (Minimalist marker) -->
-                        <div class="absolute left-3 top-2 w-3 h-3 rounded-full accent-bg border-2 border-white dark:border-[#121212] z-10 md:left-1/2 md:-translate-x-1/2"></div>
+                    <!-- Experience Item 1: Lead WordPress Developer -->
+                    <!-- Used bg-card class which resolves to white in light and 1F1F1F in dark -->
+                    <div class="p-6 md:p-8 rounded-xl bg-card card-shadow border card-border transition-all duration-300 animate-fade-in hover:scale-[1.01]" data-delay="100">
                         
-                        <!-- Content Card (Light color in light mode, dark color in dark mode) -->
-                        <div class="md:w-5/12 p-8 rounded-xl card-shadow bg-white dark:bg-gray-900 ml-8 md:ml-0 border card-border">
-                            <p class="text-sm font-semibold text-secondary">2021 — Present</p>
-                            <h4 class="text-xl font-heading font-bold text-primary mt-1">Lead WordPress Developer</h4>
-                            <p class="text-md accent-text mb-4 font-medium">Creative Solutions Agency</p>
-                            <ul class="list-disc ml-5 text-secondary space-y-2 text-base leading-relaxed">
-                                <li>Managed the complete lifecycle of 20+ client websites, focusing on optimization and performance.</li>
-                                <li>Implemented custom WooCommerce features resulting in a 15% increase in client e-commerce conversions.</li>
-                                <li>Mentored junior developers on best practices for responsive design and security.</li>
+                        <div class="flex items-start mb-4 space-x-4 border-b card-border pb-4">
+                            <!-- Minimal Marker -->
+                            <div class="timeline-content-marker flex-shrink-0 mt-0">
+                                <i data-lucide="building" class="w-4 h-4 text-white stroke-[2]"></i>
+                            </div>
+                            
+                            <!-- Role & Company Info -->
+                            <div>
+                                <h4 class="text-2xl font-heading font-bold accent-text mb-1">Creative Solutions Agency</h4>
+                                <p class="text-lg font-medium text-primary">Lead WordPress Developer</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Details and Date -->
+                        <div class="md:flex md:justify-between md:items-start pt-2">
+                            <ul class="text-secondary space-y-2 text-base leading-relaxed list-none pl-0 md:w-3/4">
+                                <li class="flex items-start">
+                                    <i data-lucide="check" class="w-4 h-4 accent-text mr-2 mt-1 flex-shrink-0"></i>
+                                    <span>Managed the complete lifecycle of 20+ client websites, focusing on optimization and performance.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="check" class="w-4 h-4 accent-text mr-2 mt-1 flex-shrink-0"></i>
+                                    <span>Implemented custom WooCommerce features resulting in a 15% increase in client e-commerce conversions.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="check" class="w-4 h-4 accent-text mr-2 mt-1 flex-shrink-0"></i>
+                                    <span>Mentored junior developers on best practices for responsive design and security.</span>
+                                </li>
                             </ul>
+                            <!-- Date tag uses light surface in light, and dark background in dark -->
+                            <span class="mt-4 md:mt-0 px-4 py-1 text-sm font-semibold rounded-full bg-surface dark:bg-[#121212] border card-border text-secondary flex-shrink-0">2021 — Present</span>
                         </div>
                     </div>
 
-                    <!-- Experience Item 2 -->
-                    <div class="mb-16 flex flex-col md:flex-row justify-between md:odd:flex-row-reverse relative animate-fade-in" data-delay="300">
-                        <!-- Timeline Point -->
-                        <div class="absolute left-3 top-2 w-3 h-3 rounded-full accent-bg border-2 border-white dark:border-[#121212] z-10 md:left-1/2 md:-translate-x-1/2"></div>
+                    <!-- Experience Item 2: Junior Web Designer -->
+                    <div class="p-6 md:p-8 rounded-xl bg-card card-shadow border card-border transition-all duration-300 animate-fade-in hover:scale-[1.01]" data-delay="300">
                         
-                        <!-- Content Card (Light color in light mode, dark color in dark mode) -->
-                        <div class="md:w-5/12 p-8 rounded-xl card-shadow bg-white dark:bg-gray-900 ml-8 md:ml-0 border card-border">
-                            <p class="text-sm font-semibold text-secondary">2019 — 2021</p>
-                            <h4 class="text-xl font-heading font-bold text-primary mt-1">Junior Web Designer</h4>
-                            <p class="text-md accent-text mb-4 font-medium">Digital Marketing Hub</p>
-                            <ul class="list-disc ml-5 text-secondary space-y-2 text-base leading-relaxed">
-                                <li>Assisted in building landing pages and campaign sites using Elementor Pro.</li>
-                                <li>Gained foundational experience in site staging, deployment, and basic server management.</li>
-                                <li>Contributed to team discussions on mobile-first design principles.</li>
+                        <div class="flex items-start mb-4 space-x-4 border-b card-border pb-4">
+                            <!-- Minimal Marker -->
+                            <div class="timeline-content-marker flex-shrink-0 mt-0">
+                                <i data-lucide="award" class="w-4 h-4 text-white stroke-[2]"></i>
+                            </div>
+                            
+                            <!-- Role & Company Info -->
+                            <div>
+                                <h4 class="text-2xl font-heading font-bold accent-text mb-1">Digital Marketing Hub</h4>
+                                <p class="text-lg font-medium text-primary">Junior Web Designer</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Details and Date -->
+                        <div class="md:flex md:justify-between md:items-start pt-2">
+                            <ul class="text-secondary space-y-2 text-base leading-relaxed list-none pl-0 md:w-3/4">
+                                <li class="flex items-start">
+                                    <i data-lucide="check" class="w-4 h-4 accent-text mr-2 mt-1 flex-shrink-0"></i>
+                                    <span>Assisted in building landing pages and campaign sites using Elementor Pro.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="check" class="w-4 h-4 accent-text mr-2 mt-1 flex-shrink-0"></i>
+                                    <span>Gained foundational experience in site staging, deployment, and basic server management.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="check" class="w-4 h-4 accent-text mr-2 mt-1 flex-shrink-0"></i>
+                                    <span>Contributed to team discussions on mobile-first design principles.</span>
+                                </li>
                             </ul>
+                            <!-- Date tag uses light surface in light, and dark background in dark -->
+                            <span class="mt-4 md:mt-0 px-4 py-1 text-sm font-semibold rounded-full bg-surface dark:bg-[#121212] border card-border text-secondary flex-shrink-0">2019 — 2021</span>
                         </div>
                     </div>
+
                 </div>
             </div>
         </section>
 
-        <!-- 5) #projects Section (UPDATED: Titles accent-colored, no images) -->
+        <!-- 5) #projects Section (Titles accent-colored, no images) -->
         <section id="projects" class="scroll-offset py-32 md:py-48 transition-colors duration-500">
             <div class="max-w-7xl mx-auto px-6 lg:px-8">
                 <header class="text-center mb-24 animate-fade-in" data-delay="0">
@@ -479,7 +591,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
 
                     <!-- Project Card 1: Shorobor -->
-                    <div class="p-8 rounded-xl card-shadow overflow-hidden bg-white dark:bg-gray-900 border card-border transform hover:scale-[1.03] transition-all duration-500 group animate-fade-in" data-delay="100">
+                    <div class="p-8 rounded-xl card-shadow overflow-hidden bg-card dark:bg-card border card-border transform hover:scale-[1.03] transition-all duration-500 group animate-fade-in" data-delay="100">
                         <h4 class="text-2xl font-heading font-bold accent-text mb-3">E-commerce Website: Shorobor</h4>
                         <p class="text-secondary mb-4 text-base leading-relaxed">A powerful WooCommerce website built with advanced features like automated invoicing, order management, conditional shipping, coupon system, and more — ensuring a seamless eCommerce experience.</p>
                         <div class="flex flex-wrap gap-2 mb-4">
@@ -494,7 +606,7 @@
                     </div>
 
                     <!-- Project Card 2: Madrasatunnaseeha -->
-                    <div class="p-8 rounded-xl card-shadow overflow-hidden bg-white dark:bg-gray-900 border card-border transform hover:scale-[1.03] transition-all duration-500 group animate-fade-in" data-delay="200">
+                    <div class="p-8 rounded-xl card-shadow overflow-hidden bg-card dark:bg-card border card-border transform hover:scale-[1.03] transition-all duration-500 group animate-fade-in" data-delay="200">
                         <h4 class="text-2xl font-heading font-bold accent-text mb-3">Educational Institution Site: Madrasatunnaseeha</h4>
                         <p class="text-secondary mb-4 text-base leading-relaxed">A complete online madrasa website designed to share information about the institute, teacher details, student registration, and notices — all in one structured platform.</p>
                         <div class="flex flex-wrap gap-2 mb-4">
@@ -509,7 +621,7 @@
                     </div>
 
                     <!-- Project Card 3: EON Group -->
-                    <div class="p-8 rounded-xl card-shadow overflow-hidden bg-white dark:bg-gray-900 border card-border transform hover:scale-[1.03] transition-all duration-500 group animate-fade-in" data-delay="300">
+                    <div class="p-8 rounded-xl card-shadow overflow-hidden bg-card dark:bg-card border card-border transform hover:scale-[1.03] transition-all duration-500 group animate-fade-in" data-delay="300">
                         <h4 class="text-2xl font-heading font-bold accent-text mb-3">Corporate Group Website: EON Group</h4>
                         <p class="text-secondary mb-4 text-base leading-relaxed">A sophisticated corporate website developed for a group of companies with multiple sister concerns. Includes advanced use of Custom Fields and CPT UI for dynamic content management.</p>
                         <div class="flex flex-wrap gap-2 mb-4">
@@ -524,7 +636,7 @@
                     </div>
 
                     <!-- Project Card 4: Al Tayseer -->
-                    <div class="p-8 rounded-xl card-shadow overflow-hidden bg-white dark:bg-gray-900 border card-border transform hover:scale-[1.03] transition-all duration-500 group animate-fade-in" data-delay="400">
+                    <div class="p-8 rounded-xl card-shadow overflow-hidden bg-card dark:bg-card border card-border transform hover:scale-[1.03] transition-all duration-500 group animate-fade-in" data-delay="400">
                         <h4 class="text-2xl font-heading font-bold accent-text mb-3">Furniture Store: Al Tayseer</h4>
                         <p class="text-secondary mb-4 text-base leading-relaxed">A modern furniture eCommerce site with a clean, intuitive UI. Includes custom product design options and integrated online payment gateway.</p>
                         <div class="flex flex-wrap gap-2 mb-4">
@@ -539,7 +651,7 @@
                     </div>
                     
                     <!-- Project Card 5: Shepherds BD -->
-                    <div class="p-8 rounded-xl card-shadow overflow-hidden bg-white dark:bg-gray-900 border card-border transform hover:scale-[1.03] transition-all duration-500 group animate-fade-in" data-delay="500">
+                    <div class="p-8 rounded-xl card-shadow overflow-hidden bg-card dark:bg-card border card-border transform hover:scale-[1.03] transition-all duration-500 group animate-fade-in" data-delay="500">
                         <h4 class="text-2xl font-heading font-bold accent-text mb-3">Hajj Agency Website: Shepherds BD</h4>
                         <p class="text-secondary mb-4 text-base leading-relaxed">A minimal and functional site for a Hajj agency featuring custom package design, form integration, and dynamic content using CPT UI.</p>
                         <div class="flex flex-wrap gap-2 mb-4">
@@ -554,7 +666,7 @@
                     </div>
 
                     <!-- Project Card 6: Masjid As-Siddique -->
-                    <div class="p-8 rounded-xl card-shadow overflow-hidden bg-white dark:bg-gray-900 border card-border transform hover:scale-[1.03] transition-all duration-500 group animate-fade-in" data-delay="600">
+                    <div class="p-8 rounded-xl card-shadow overflow-hidden bg-card dark:bg-card border card-border transform hover:scale-[1.03] transition-all duration-500 group animate-fade-in" data-delay="600">
                         <h4 class="text-2xl font-heading font-bold accent-text mb-3">Mosque Website: Masjid As-Siddique</h4>
                         <p class="text-secondary mb-4 text-base leading-relaxed">A well-structured informational website showcasing all important details about the mosque, its services, and community updates.</p>
                         <div class="flex flex-wrap gap-2 mb-4">
@@ -568,7 +680,7 @@
                     </div>
 
                     <!-- Project Card 7: Quality Calibration BD -->
-                    <div class="p-8 rounded-xl card-shadow overflow-hidden bg-white dark:bg-gray-900 border card-border transform hover:scale-[1.03] transition-all duration-500 group animate-fade-in" data-delay="700">
+                    <div class="p-8 rounded-xl card-shadow overflow-hidden bg-card dark:bg-card border card-border transform hover:scale-[1.03] transition-all duration-500 group animate-fade-in" data-delay="700">
                         <h4 class="text-2xl font-heading font-bold accent-text mb-3">Calibration Company Website: Quality Calibration BD</h4>
                         <p class="text-secondary mb-4 text-base leading-relaxed">A professional company website including a certificate verification system, along with comprehensive service and company information.</p>
                         <div class="flex flex-wrap gap-2 mb-4">
@@ -671,7 +783,7 @@
     <!-- Footer -->
     <footer class="py-10 bg-surface border-t card-border text-center text-secondary text-sm transition-colors duration-500">
         <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <p>&copy; 2024 Fahimul Islam Fahim. All rights reserved. | Built with modern WordPress principles.</p>
+            <p>&copy; 2025 Fahimul Islam Fahim. All rights reserved. | Built with modern WordPress principles.</p>
         </div>
     </footer>
 
